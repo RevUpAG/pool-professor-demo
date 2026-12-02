@@ -92,6 +92,8 @@ button,input,textarea{font:inherit;color:inherit}
 .nav a:hover{text-decoration:underline;text-decoration-color:var(--aqua);text-decoration-thickness:3px;text-underline-offset:8px}
 .hcall{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 10px 20px -12px rgba(10,28,78,.8)}
 .hcall svg{width:18px;height:18px;color:var(--aqua-l)}
+.lang{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--sand);color:var(--navy);font-weight:800;font-size:15px;text-decoration:none}
+@media(max-width:380px){.lang{width:40px;height:40px;font-size:14px}}
 .burger{display:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--sand);cursor:pointer}
 .burger span{display:block;width:20px;height:2px;margin:5px auto;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
 .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -153,40 +155,71 @@ button,input,textarea{font:inherit;color:inherit}
 .tick li::after{content:"";width:9px;height:9px;margin:0 22px;border-radius:50% 50% 50% 0;background:var(--navy);transform:rotate(-45deg)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* Pool designer: the free 3D design, as a toy that plays by itself */
-.design .wrap{display:grid;gap:26px;grid-template-areas:"intro" "yard" "pick" "how"}
-.d-intro{grid-area:intro}.d-yard{grid-area:yard}.d-pick{grid-area:pick}.d-how{grid-area:how}
-@media(min-width:960px){.design .wrap{grid-template-columns:.95fr 1.05fr;grid-template-areas:"intro yard" "pick yard" "how how";column-gap:60px;row-gap:0;align-items:start}.d-yard{align-self:center}.d-how{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-top:44px}.d-how .steps{grid-template-columns:repeat(3,1fr);margin:0}.d-how .fin{margin:0;max-width:330px}}
+/* Pool designer: four quick steps, a live top view, and the idea goes straight into the quote */
+.design .wrap{display:grid;gap:26px;grid-template-areas:"intro" "stage" "how"}
+.d-intro{grid-area:intro}.d-stage{grid-area:stage}.d-how{grid-area:how}
+.d-stage{display:grid;gap:14px;align-items:start}
+.d-view{position:sticky;top:68px;z-index:3;padding:6px 0 8px;background:var(--sand)}
+@media(min-width:960px){.d-stage{grid-template-columns:1.05fr .95fr;gap:40px}.d-view{position:sticky;top:96px;order:2}.d-how{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-top:30px}.d-how .steps{grid-template-columns:repeat(3,1fr);margin:0}.d-how .fin{margin:0;max-width:330px}}
 .yard{position:relative;aspect-ratio:5/4;border-radius:26px;overflow:hidden;background:
   radial-gradient(circle at 12% 18%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/22px 22px,
   linear-gradient(160deg,#5f9c52,#3f7d3a);box-shadow:0 34px 60px -30px rgba(10,28,78,.6)}
 .yard svg{position:absolute;inset:0;width:100%;height:100%}
-.yard .shape{opacity:0;transform-origin:50% 50%;transform:scale(.92);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.yard .shape{opacity:0;transform-origin:250px 200px;transform:scale(.92);transition:opacity .6s var(--ease),transform .7s var(--ease)}
 .yard .shape.on{opacity:1;transform:none}
+.yard #pool{transform-origin:250px 200px;transition:transform .8s var(--ease)}
 .yard .xtra{opacity:0;transition:opacity .5s}
 .yard .xtra.on{opacity:1}
+.yard .dark{opacity:0;transition:opacity .9s;pointer-events:none}
+.yard.night .dark{opacity:.62}
+.yard .glow{opacity:0;transition:opacity .9s}
+.yard.night .glow{opacity:1}
 .water{animation:shim 6s ease-in-out infinite alternate}
 @keyframes shim{to{transform:translate(-14px,10px)}}
-.yard .lbl{position:absolute;left:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 28px)}
-.yard .lbl span{padding:6px 12px;border-radius:999px;background:rgba(6,19,58,.72);color:#fff;font-size:13.5px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.yard .play{position:absolute;right:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--navy);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.fall path{stroke-dasharray:6 8;animation:fall .8s linear infinite}
+@keyframes fall{to{stroke-dashoffset:-14}}
+.yard .lbl{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 24px)}
+.yard .lbl span{padding:5px 11px;border-radius:999px;background:rgba(6,19,58,.72);color:#fff;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:pop .35s var(--ease)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.yard .ft{position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);font-size:13px;font-weight:700}
+.yard .play{position:absolute;right:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--navy);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .yard .play::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--coral);animation:blink 1.2s infinite}
 .yard.user .play{display:none}
 @keyframes blink{50%{opacity:.2}}
-.pick{display:grid;gap:16px}
-.pick p{margin-bottom:8px;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{min-height:46px;padding:0 16px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;font-size:16px;cursor:pointer;transition:.2s}
-.seg button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
-.seg button[aria-pressed=true]::before{content:"✓ ";color:var(--aqua)}
-@media(hover:hover){.seg button:hover{box-shadow:inset 0 0 0 2px var(--navy)}}
+.d-build{padding:18px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 24px 40px -30px rgba(10,28,78,.45)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 16px;padding:0;list-style:none;counter-reset:t}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0 0 8px;border:0;background:none;font:600 13.5px/1.1 var(--sans);color:var(--mute);cursor:pointer;border-bottom:3px solid var(--line);transition:color .2s,border-color .3s}
+.tabs button::before{counter-increment:t;content:counter(t);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sand);color:var(--navy);font:800 14px var(--disp);transition:.25s}
+.tabs button.done::before{content:"✓";background:var(--aqua)}
+.tabs button[aria-selected=true]{color:var(--navy);border-color:var(--blue)}
+.tabs button[aria-selected=true]::before{background:var(--blue);color:#fff}
+.panel h3{font-size:22px;margin-bottom:4px}
+.panel>p{color:var(--mute);font-size:15.5px;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:58px;padding:12px 12px 12px 14px;border:0;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;transition:box-shadow .2s,background-color .2s,transform .15s}
+.opt:active{transform:scale(.97)}
+.opt svg{width:46px;height:32px;margin-bottom:2px}
+.opt .nm{font-weight:700;font-size:16px;line-height:1.15}
+.opt small{font-size:13px;line-height:1.3;color:var(--mute)}
+.opt[aria-pressed=true]{background:#eefbfc;box-shadow:inset 0 0 0 2.5px var(--blue)}
+.opt[aria-pressed=true]::after{content:"✓";position:absolute;right:10px;top:9px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800}
+@media(hover:hover){.opt:hover{box-shadow:inset 0 0 0 2px var(--navy)}}
+.nextrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.nextrow .back{min-height:44px;padding:0 6px;border:0;background:none;font:600 15px var(--sans);color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.nextrow .next{min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 16px var(--sans);cursor:pointer}
+.sum{display:none;margin-top:16px;padding:16px;border-radius:18px;background:var(--deep);color:#fff}
+.sum.on{display:block;animation:pop .4s var(--ease)}
+.sum b{display:block;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--aqua)}
+.sum p{margin:6px 0 0;font-size:17px;line-height:1.4}
+.sum .btn{margin-top:14px;width:100%}
+.d-view .hint{margin:10px 2px 0;font-size:14px;color:var(--mute)}
 .steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:start;font-size:16.5px;line-height:1.4;color:var(--mute)}
 .steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--aqua);color:var(--navy);font-weight:800;font-family:var(--disp)}
 .steps b{color:var(--ink);font-size:17.5px}
 .fin{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;line-height:1.35}
 .fin strong{flex:none;font-family:var(--disp);font-size:34px;line-height:1;color:var(--blue)}
-.design .btn{margin-top:22px}
+@media(max-width:640px){.yard{aspect-ratio:16/10;border-radius:20px}.d-view .hint{display:none}.d-build{padding:14px}.opts{grid-template-columns:1fr 1fr;gap:8px}.opt{padding:10px}.opt small{font-size:12.5px}.tabs button{font-size:12.5px}}
 
 /* Already have a pool: green to clear, the water clears by itself */
 .care .wrap{display:grid;gap:34px;align-items:center}
@@ -295,6 +328,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 .err{margin-top:6px;color:#b3261e;font-size:14.5px;font-weight:600}
 .err:empty{display:none}
 .bubble{margin-top:20px;padding:14px 16px;border-radius:18px 18px 4px 18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.45;white-space:pre-line;color:#3a4560}
+html[lang=es] .bubble::before{content:"Se envía en inglés para que el equipo lo lea al instante:";display:block;margin-bottom:6px;font-size:13px;font-weight:700;opacity:.7}
 .bubble::before{content:"Your message to Pool Professor";display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 form .btn{width:100%;margin-top:16px;min-height:64px;font-size:19px}
 .alt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:6px;font-size:16px}
@@ -347,7 +381,7 @@ form .btn{width:100%;margin-top:16px;min-height:64px;font-size:19px}
 @keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
 @keyframes line{from{transform:translateY(100%);opacity:0}}
 
-@media(max-width:640px){.sec{padding-block:44px}.lab{width:56%;margin-top:30px}.lab span{font-size:13px;padding:7px 12px}.about .wrap{gap:30px}.design .wrap{gap:22px}}
+@media(max-width:640px){.sec{padding-block:44px}.lab{width:56%;margin-top:30px}.lab span{font-size:13px;padding:7px 12px}.about .wrap{gap:30px}.design .wrap{gap:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.tick div{width:auto}.tick ul{flex-wrap:wrap;padding-inline:var(--pad)}.tick ul+ul{display:none}.flow{overflow-x:auto}}
 </style>
 </head>
@@ -375,6 +409,7 @@ form .btn{width:100%;margin-top:16px;min-height:64px;font-size:19px}
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#design">New pools</a><a href="#care">Pool service</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#quote">Free quote</a>
     </nav>
+    <a class="lang" href="es/" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
     <a class="hcall" href="tel:+18503207777" aria-label="Call (850) 320-7777"><svg class="ic" aria-hidden="true"><use href="#ph"/></svg><span>(850) 320-7777</span></a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -412,37 +447,89 @@ form .btn{width:100%;margin-top:16px;min-height:64px;font-size:19px}
 <section class="design sec" id="design"><div class="wrap">
   <div class="d-intro">
     <span class="strip"><i aria-hidden="true"><b></b><b></b><b></b></i>New pools</span>
-    <h2>See it in 3D <em>before we dig.</em></h2>
-    <p class="lede">Your salesman designs the pool with you, in real time. Play with an idea here, then get the real 3D design free.</p>
+    <h2>Design your pool <em>in four taps.</em></h2>
+    <p class="lede">Pick a shape, a size, how it’s built and the extras. We’ll turn your idea into a real 3D design at your free consultation.</p>
   </div>
-  <div class="d-pick">
-    <div class="pick" id="pick">
-      <div><p id="p-shape">Shape</p><div class="seg" role="group" aria-labelledby="p-shape" data-k="shape"><button type="button" aria-pressed="true" data-v="Rectangle">Rectangle</button><button type="button" aria-pressed="false" data-v="Freeform">Freeform</button><button type="button" aria-pressed="false" data-v="L-shape">L-shape</button></div></div>
-      <div><p id="p-type">Build</p><div class="seg" role="group" aria-labelledby="p-type" data-k="type"><button type="button" aria-pressed="true" data-v="Concrete">Concrete</button><button type="button" aria-pressed="false" data-v="Fiberglass">Fiberglass</button><button type="button" aria-pressed="false" data-v="Vinyl liner">Vinyl liner</button></div></div>
-      <div><p id="p-add">Add</p><div class="seg multi" role="group" aria-labelledby="p-add" data-k="add"><button type="button" aria-pressed="true" data-v="Spa">Spa</button><button type="button" aria-pressed="false" data-v="Sun shelf">Sun shelf</button></div></div>
+  <div class="d-stage">
+    <div class="d-view">
+      <div class="yard" id="yard" role="img" aria-label="Top view sketch of the pool idea you choose">
+        <svg viewBox="0 0 500 400" aria-hidden="true">
+          <defs>
+            <pattern id="caus" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#27bfd0"/><path d="M0 18c12-8 20 6 32-2s18-10 28-2M-4 44c14-6 22 8 34 0s20-8 30 0M18 0c-6 12 6 20 0 32M46 26c-6 12 6 22-2 34" fill="none" stroke="#bff6f8" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></pattern>
+            <pattern id="causF" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#5fd6e6"/><path d="M0 18c12-8 20 6 32-2s18-10 28-2M-4 44c14-6 22 8 34 0s20-8 30 0M18 0c-6 12 6 20 0 32M46 26c-6 12 6 22-2 34" fill="none" stroke="#e8feff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/></pattern>
+            <pattern id="causV" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#2c8fd6"/><path d="M0 18c12-8 20 6 32-2s18-10 28-2M-4 44c14-6 22 8 34 0s20-8 30 0M18 0c-6 12 6 20 0 32M46 26c-6 12 6 22-2 34" fill="none" stroke="#cfeaff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></pattern>
+            <pattern id="cage" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></pattern>
+            <radialGradient id="lamp"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#aef6ff" stop-opacity=".9"/><stop offset="1" stop-color="#2fd3df" stop-opacity="0"/></radialGradient>
+            <clipPath id="c-rect"><rect x="110" y="110" width="280" height="170" rx="6"/></clipPath>
+            <clipPath id="c-free"><path d="M128 196c-8-60 50-92 110-80 40 8 52 34 96 30 52-4 72 36 60 74-14 44-64 58-112 46-38-10-58 6-98 2-36-4-52-34-56-72z"/></clipPath>
+            <clipPath id="c-l"><path d="M110 110h280v100H250v80H110z"/></clipPath>
+          </defs>
+          <rect x="70" y="70" width="360" height="260" rx="10" fill="#efe5d2" stroke="#ded0b4" stroke-width="2"/>
+          <g opacity=".85"><rect x="40" y="350" width="34" height="18" rx="4" fill="#6c5a44"/><rect x="430" y="40" width="22" height="22" rx="11" fill="#2f6e2c"/><rect x="24" y="30" width="30" height="30" rx="15" fill="#2a6528"/></g>
+          <rect class="dark" width="500" height="400" fill="#04102e"/>
+          <g id="pool">
+            <g class="shape on" data-s="Rectangle"><rect x="104" y="104" width="292" height="182" rx="10" fill="#f8f3e9"/><g clip-path="url(#c-rect)"><rect class="water" x="80" y="80" width="360" height="240" fill="url(#caus)"/></g></g>
+            <g class="shape" data-s="Freeform"><path d="M122 196c-9-66 54-100 117-87 40 8 52 34 96 30 56-4 78 38 66 80-15 48-68 63-118 50-38-10-58 6-98 2-40-4-58-36-63-75z" fill="#f8f3e9"/><g clip-path="url(#c-free)"><rect class="water" x="80" y="80" width="360" height="240" fill="url(#caus)"/></g></g>
+            <g class="shape" data-s="L-shape"><path d="M104 104h292v112H256v80H104z" fill="#f8f3e9"/><g clip-path="url(#c-l)"><rect class="water" x="80" y="80" width="360" height="240" fill="url(#caus)"/></g></g>
+            <g class="xtra" data-x="Sun shelf"><rect x="138" y="150" width="58" height="92" rx="6" fill="#9ef0f4" opacity=".8"/><circle cx="160" cy="176" r="8" fill="#fff" opacity=".9"/><circle cx="172" cy="216" r="8" fill="#fff" opacity=".9"/></g>
+            <g class="xtra" data-x="Waterfall"><path d="M200 86h100v18H200z" fill="#8a7d6b"/><circle cx="212" cy="92" r="9" fill="#a39581"/><circle cx="236" cy="90" r="10" fill="#968873"/><circle cx="262" cy="92" r="9" fill="#a39581"/><circle cx="288" cy="90" r="9" fill="#968873"/><g class="fall" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M214 106v18"/><path d="M232 106v22"/><path d="M250 106v18"/><path d="M268 106v22"/><path d="M286 106v18"/></g></g>
+            <g class="xtra" data-x="Spa"><circle cx="372" cy="106" r="40" fill="#f8f3e9"/><circle cx="372" cy="106" r="31" fill="url(#causV)"/><circle cx="372" cy="106" r="31" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/></g>
+            <g class="xtra glow" data-x="Lights"><circle cx="160" cy="270" r="34" fill="url(#lamp)"/><circle cx="250" cy="275" r="34" fill="url(#lamp)"/><circle cx="340" cy="270" r="34" fill="url(#lamp)"/><circle cx="372" cy="106" r="26" fill="url(#lamp)"/></g>
+          </g>
+          <g class="xtra" data-x="Screen enclosure"><rect x="58" y="58" width="384" height="284" rx="8" fill="url(#cage)" stroke="#fff" stroke-opacity=".85" stroke-width="3"/></g>
+        </svg>
+        <div class="lbl" id="lbl"></div>
+        <span class="ft" id="ft"></span>
+        <span class="play">Auto demo</span>
+      </div>
+      <p class="hint">A sketch to start the conversation. Your real 3D design is free.</p>
     </div>
-    <a class="btn blue" href="#quote" id="useIdea">Get this designed free<span class="go" aria-hidden="true"><svg><use href="#ar"/></svg></span></a>
-  </div>
-  <div class="d-yard">
-    <div class="yard" id="yard" role="img" aria-label="Top view sketch of the pool idea you choose">
-      <svg viewBox="0 0 500 400" aria-hidden="true">
-        <defs>
-          <pattern id="caus" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#27bfd0"/><path d="M0 18c12-8 20 6 32-2s18-10 28-2M-4 44c14-6 22 8 34 0s20-8 30 0M18 0c-6 12 6 20 0 32M46 26c-6 12 6 22-2 34" fill="none" stroke="#bff6f8" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></pattern>
-          <pattern id="causV" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#2c8fd6"/><path d="M0 18c12-8 20 6 32-2s18-10 28-2M-4 44c14-6 22 8 34 0s20-8 30 0M18 0c-6 12 6 20 0 32M46 26c-6 12 6 22-2 34" fill="none" stroke="#cfeaff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></pattern>
-          <clipPath id="c-rect"><rect x="110" y="110" width="280" height="170" rx="6"/></clipPath>
-          <clipPath id="c-free"><path d="M128 196c-8-60 50-92 110-80 40 8 52 34 96 30 52-4 72 36 60 74-14 44-64 58-112 46-38-10-58 6-98 2-36-4-52-34-56-72z"/></clipPath>
-          <clipPath id="c-l"><path d="M110 110h280v100H250v80H110z"/></clipPath>
-        </defs>
-        <rect x="70" y="70" width="360" height="260" rx="10" fill="#efe5d2" stroke="#ded0b4" stroke-width="2"/>
-        <g class="shape on" data-s="Rectangle"><rect x="104" y="104" width="292" height="182" rx="10" fill="#f8f3e9"/><g clip-path="url(#c-rect)"><rect class="water" x="80" y="80" width="360" height="240" fill="url(#caus)"/></g></g>
-        <g class="shape" data-s="Freeform"><path d="M122 196c-9-66 54-100 117-87 40 8 52 34 96 30 56-4 78 38 66 80-15 48-68 63-118 50-38-10-58 6-98 2-40-4-58-36-63-75z" fill="#f8f3e9"/><g clip-path="url(#c-free)"><rect class="water" x="80" y="80" width="360" height="240" fill="url(#caus)"/></g></g>
-        <g class="shape" data-s="L-shape"><path d="M104 104h292v112H256v80H104z" fill="#f8f3e9"/><g clip-path="url(#c-l)"><rect class="water" x="80" y="80" width="360" height="240" fill="url(#caus)"/></g></g>
-        <g class="xtra" data-x="Spa"><circle cx="372" cy="106" r="40" fill="#f8f3e9"/><circle cx="372" cy="106" r="31" fill="url(#causV)"/><circle cx="372" cy="106" r="31" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/></g>
-        <g class="xtra" data-x="Sun shelf"><rect x="148" y="156" width="56" height="88" rx="6" fill="#9ef0f4" opacity=".75"/><circle cx="170" cy="180" r="8" fill="#fff" opacity=".9"/><circle cx="182" cy="220" r="8" fill="#fff" opacity=".9"/></g>
-        <g opacity=".85"><rect x="40" y="350" width="34" height="18" rx="4" fill="#6c5a44"/><rect x="430" y="40" width="22" height="22" rx="11" fill="#2f6e2c"/><rect x="24" y="30" width="30" height="30" rx="15" fill="#2a6528"/></g>
-      </svg>
-      <div class="lbl" id="lbl"></div>
-      <span class="play">Auto demo</span>
+    <div class="d-build" id="pick">
+      <div class="tabs" role="tablist" aria-label="Design steps">
+        <button type="button" role="tab" aria-selected="true" aria-controls="pn-0" id="tb-0">Shape</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="pn-1" id="tb-1">Size</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="pn-2" id="tb-2">Build</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="pn-3" id="tb-3">Extras</button>
+      </div>
+      <div class="panel" role="tabpanel" id="pn-0" aria-labelledby="tb-0">
+        <h3>Pick a shape</h3><p>The outline of your pool.</p>
+        <div class="opts" data-k="shape">
+          <button type="button" class="opt" aria-pressed="true" data-v="Rectangle"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="3" y="5" width="40" height="22" rx="3" fill="#27bfd0"/></svg><span class="nm">Rectangle</span><small>Clean, classic lines</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="Freeform"><svg viewBox="0 0 46 32" aria-hidden="true"><path d="M4 16C3 6 14 2 22 5s12 5 17 4 7 9 3 15-13 6-19 5-10 1-15-2-4-7-4-11z" fill="#27bfd0"/></svg><span class="nm">Freeform</span><small>Curves, like a lagoon</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="L-shape"><svg viewBox="0 0 46 32" aria-hidden="true"><path d="M3 5h40v12H21v11H3z" fill="#27bfd0"/></svg><span class="nm">L-shape</span><small>A shallow end to play</small></button>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="pn-1" aria-labelledby="tb-1" hidden>
+        <h3>Pick a size</h3><p>A starting point. We measure your yard at the consultation.</p>
+        <div class="opts" data-k="size">
+          <button type="button" class="opt" aria-pressed="false" data-v="Cozy" data-ft="about 12 x 24 ft" data-z=".8"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="12" y="10" width="22" height="12" rx="2" fill="#27bfd0"/></svg><span class="nm">Cozy</span><small>about 12 × 24 ft</small></button>
+          <button type="button" class="opt" aria-pressed="true" data-v="Classic" data-ft="about 15 x 30 ft" data-z=".9"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="7" y="7" width="32" height="18" rx="2" fill="#27bfd0"/></svg><span class="nm">Classic</span><small>about 15 × 30 ft</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="Grand" data-ft="about 18 x 36 ft" data-z="1"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="2" y="4" width="42" height="24" rx="2" fill="#27bfd0"/></svg><span class="nm">Grand</span><small>about 18 × 36 ft</small></button>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="pn-2" aria-labelledby="tb-2" hidden>
+        <h3>How it’s built</h3><p>We build all three. Not sure? We’ll compare them with you.</p>
+        <div class="opts" data-k="type">
+          <button type="button" class="opt" aria-pressed="true" data-v="Concrete"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="3" y="5" width="40" height="22" rx="3" fill="#27bfd0" stroke="#c9bfae" stroke-width="3"/></svg><span class="nm">Concrete</span><small>Any shape, any size</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="Fiberglass"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="3" y="5" width="40" height="22" rx="9" fill="#5fd6e6" stroke="#fff" stroke-width="3"/></svg><span class="nm">Fiberglass</span><small>One-piece shell, quick install</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="Vinyl liner"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="3" y="5" width="40" height="22" rx="3" fill="#2c8fd6"/></svg><span class="nm">Vinyl liner</span><small>Smooth to the touch</small></button>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="pn-3" aria-labelledby="tb-3" hidden>
+        <h3>Add the extras</h3><p>Pick as many as you like, or none.</p>
+        <div class="opts" data-k="add">
+          <button type="button" class="opt" aria-pressed="true" data-v="Spa"><svg viewBox="0 0 46 32" aria-hidden="true"><circle cx="23" cy="16" r="12" fill="#2c8fd6" stroke="#fff" stroke-width="3"/></svg><span class="nm">Spa</span><small>Warm water, all year</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="Sun shelf"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="3" y="5" width="40" height="22" rx="3" fill="#27bfd0"/><rect x="5" y="7" width="12" height="18" rx="2" fill="#9ef0f4"/></svg><span class="nm">Sun shelf</span><small>Shallow ledge to lounge</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="Waterfall"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="8" y="3" width="30" height="8" rx="3" fill="#968873"/><path d="M14 13v12M23 13v14M32 13v12" stroke="#27bfd0" stroke-width="3" stroke-linecap="round"/></svg><span class="nm">Waterfall</span><small>The sound of water</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="Lights"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="3" y="5" width="40" height="22" rx="3" fill="#0a1c4e"/><circle cx="14" cy="16" r="5" fill="#aef6ff"/><circle cx="32" cy="16" r="5" fill="#aef6ff"/></svg><span class="nm">Lights</span><small>See it at night</small></button>
+          <button type="button" class="opt" aria-pressed="false" data-v="Screen enclosure"><svg viewBox="0 0 46 32" aria-hidden="true"><rect x="3" y="3" width="40" height="26" rx="3" fill="none" stroke="#0a1c4e" stroke-width="2"/><path d="M13 3v26M23 3v26M33 3v26M3 16h40" stroke="#0a1c4e" stroke-width="1" opacity=".5"/><rect x="10" y="9" width="26" height="14" rx="2" fill="#27bfd0"/></svg><span class="nm">Screen enclosure</span><small>Fewer bugs and leaves</small></button>
+        </div>
+      </div>
+      <div class="nextrow"><button type="button" class="back" id="dBack" hidden>Back</button><span></span><button type="button" class="next" id="dNext">Next: size</button></div>
+      <div class="sum" id="sum" aria-live="polite">
+        <b>Your pool idea</b><p id="sumT"></p>
+        <a class="btn" href="#quote" id="useIdea">Get my free 3D design<span class="go" aria-hidden="true"><svg><use href="#ar"/></svg></span></a>
+      </div>
     </div>
   </div>
   <div class="d-how">
@@ -576,7 +663,7 @@ form .btn{width:100%;margin-top:16px;min-height:64px;font-size:19px}
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, TEL = '+18503207777', MAIL = 'tallypoolprofessor@gmail.com';
-const touch = matchMedia('(pointer:coarse)').matches;
+const touch = matchMedia('(pointer:coarse)').matches, ES = document.documentElement.lang === 'es', t = (en, es) => ES ? es : en;
 const sms = body => 'sms:' + TEL + '?&body=' + encodeURIComponent(body);
 
 /* ---- Hero: photos change, the word in the headline follows ---- */
@@ -595,38 +682,60 @@ const sms = body => 'sms:' + TEL + '?&body=' + encodeURIComponent(body);
   addEventListener('load', () => imgs.forEach(im => im.loading = 'eager'));
 })();
 
-/* ---- Pool designer: cycles ideas by itself until someone taps ---- */
-const idea = { shape: 'Rectangle', type: 'Concrete', add: ['Spa'] };
+/* ---- Pool designer: four steps, live top view; plays by itself until someone taps ---- */
+const idea = { shape: 'Rectangle', size: 'Classic', type: 'Concrete', add: ['Spa'] };
+const ideaLine = () => 'Pool idea: ' + [idea.shape, idea.size + ' size (' + $(`[data-k=size] [data-v="${idea.size}"]`).dataset.ft + ')', idea.type, ...idea.add].join(', ').toLowerCase();
 (() => {
-  const yard = $('#yard'), lbl = $('#lbl');
+  const yard = $('#yard'), lbl = $('#lbl'), ft = $('#ft'), pick = $('#pick'), tabs = $$('[role=tab]', pick), pans = $$('[role=tabpanel]', pick);
+  const next = $('#dNext'), back = $('#dBack'), sum = $('#sum'), sumT = $('#sumT');
+  const NEXT = ES ? ['Siguiente: tamaño', 'Siguiente: construcción', 'Siguiente: extras', 'Ver mi idea'] : ['Next: size', 'Next: build', 'Next: extras', 'See my idea'];
+  const name = (k, v) => $(`[data-k=${k}] [data-v="${v}"] .nm`, pick).textContent;
+  let step = 0, seen = new Set([0]);
   function draw() {
-    $$('.seg', $('#pick')).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', g.dataset.k === 'add' ? idea.add.includes(b.dataset.v) : idea[g.dataset.k] === b.dataset.v)));
+    $$('.opts', pick).forEach(g => $$('.opt', g).forEach(b => b.setAttribute('aria-pressed', g.dataset.k === 'add' ? idea.add.includes(b.dataset.v) : idea[g.dataset.k] === b.dataset.v)));
     $$('.shape', yard).forEach(s => s.classList.toggle('on', s.dataset.s === idea.shape));
     $$('.xtra', yard).forEach(x => x.classList.toggle('on', idea.add.includes(x.dataset.x)));
-    $$('.water', yard).forEach(w => w.setAttribute('fill', idea.type === 'Vinyl liner' ? 'url(#causV)' : 'url(#caus)'));
-    lbl.replaceChildren(...[idea.shape, idea.type, ...idea.add].map(t => { const s = document.createElement('span'); s.textContent = t; return s; }));
+    $$('.water', yard).forEach(w => w.setAttribute('fill', { 'Vinyl liner': 'url(#causV)', Fiberglass: 'url(#causF)' }[idea.type] || 'url(#caus)'));
+    const sz = $(`[data-k=size] [data-v="${idea.size}"]`, pick);
+    $('#pool').style.transform = `scale(${sz.dataset.z})`;
+    yard.classList.toggle('night', idea.add.includes('Lights'));
+    ft.textContent = sz.querySelector('small').textContent;
+    const words = [name('shape', idea.shape), name('type', idea.type), ...idea.add.map(a => name('add', a))];
+    lbl.replaceChildren(...words.map(t => { const s = document.createElement('span'); s.textContent = t; return s; }));
+    sumT.textContent = [name('shape', idea.shape), name('size', idea.size) + ' (' + ft.textContent + ')', name('type', idea.type)].join(' · ') + (idea.add.length ? ' + ' + idea.add.map(a => name('add', a)).join(', ') : '');
   }
-  const DEMO = [['Freeform', 'Fiberglass', ['Spa']], ['L-shape', 'Vinyl liner', ['Sun shelf']], ['Rectangle', 'Concrete', ['Spa', 'Sun shelf']], ['Freeform', 'Concrete', []], ['Rectangle', 'Concrete', ['Spa']]];
+  function go(n) {
+    step = n; seen.add(n);
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; t.classList.toggle('done', seen.has(i) && i !== n); });
+    pans.forEach((p, i) => p.hidden = i !== n);
+    back.hidden = n === 0; next.textContent = NEXT[n]; next.hidden = false;
+  }
+  function finish() { tabs.forEach(t => t.classList.add('done')); sum.classList.add('on'); next.hidden = true; }
+  const DEMO = [['Freeform', 'Classic', 'Concrete', ['Spa', 'Waterfall']], ['L-shape', 'Grand', 'Fiberglass', ['Sun shelf']], ['Rectangle', 'Grand', 'Concrete', ['Spa', 'Lights']], ['Freeform', 'Cozy', 'Vinyl liner', ['Screen enclosure']], ['Rectangle', 'Classic', 'Concrete', ['Spa']]];
   let k = 0, t = 0, mine = false;
-  const play = () => { if (still || mine || t) return; t = setInterval(() => { [idea.shape, idea.type, idea.add] = [DEMO[k][0], DEMO[k][1], [...DEMO[k][2]]]; k = (k + 1) % DEMO.length; draw(); }, 2600); };
+  const play = () => { if (still || mine || t) return; t = setInterval(() => { [idea.shape, idea.size, idea.type, idea.add] = [DEMO[k][0], DEMO[k][1], DEMO[k][2], [...DEMO[k][3]]]; k = (k + 1) % DEMO.length; draw(); }, 2600); };
   const stop = () => { clearInterval(t); t = 0; };
-  $('#pick').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    mine = true; stop(); yard.classList.add('user');
-    const k = b.closest('.seg').dataset.k, v = b.dataset.v;
+  const mineNow = () => { if (mine) return; mine = true; stop(); yard.classList.add('user'); [idea.shape, idea.size, idea.type, idea.add] = ['Rectangle', 'Classic', 'Concrete', ['Spa']]; draw(); };
+  pick.addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return; mineNow();
+    const k = b.closest('.opts').dataset.k, v = b.dataset.v;
     if (k === 'add') idea.add = idea.add.includes(v) ? idea.add.filter(x => x !== v) : [...idea.add, v]; else idea[k] = v;
     draw();
   });
+  tabs.forEach((tb, i) => tb.addEventListener('click', () => { mineNow(); go(i); }));
+  pick.querySelector('[role=tablist]').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = (step + d + 4) % 4; go(n); tabs[n].focus(); });
+  next.addEventListener('click', () => { mineNow(); step < 3 ? go(step + 1) : finish(); });
+  back.addEventListener('click', () => go(step - 1));
   new IntersectionObserver(e => e[0].isIntersecting ? play() : stop(), { threshold: .4 }).observe(yard);
-  draw();
+  go(0); draw();
 })();
 
 /* ---- Green to clear: the water clears when it scrolls in, again on the way back ---- */
 (() => {
   const sec = $('#care'), tank = $('#tank'), badge = $('#badge');
   let on = false, tm = 0;
-  const reset = () => { clearTimeout(tm); sec.classList.remove('done'); badge.textContent = 'Before · green'; };
-  const play = () => { reset(); void tank.offsetWidth; tm = setTimeout(() => { sec.classList.add('done'); badge.textContent = 'After · clear'; }, still ? 0 : 500); };
+  const reset = () => { clearTimeout(tm); sec.classList.remove('done'); badge.textContent = t('Before · green', 'Antes · verde'); };
+  const play = () => { reset(); void tank.offsetWidth; tm = setTimeout(() => { sec.classList.add('done'); badge.textContent = t('After · clear', 'Después · limpia'); }, still ? 0 : 500); };
   $('#again').addEventListener('click', play);
   new IntersectionObserver(e => { const r = e[e.length - 1].intersectionRatio; if (r >= .55 && !on) { on = true; play(); } else if (!r && on) { on = false; reset(); } }, { threshold: [0, .55] }).observe(tank);
 })();
@@ -656,16 +765,16 @@ $$('.flow').forEach(el => {
 const form = $('#form');
 function text() {
   const d = new FormData(form), v = k => (d.get(k) || '').trim(), svc = d.getAll('svc');
-  return ['Hi Pool Professor, I would like a free quote.', svc[0] && 'I need: ' + svc.join(', '), v('name') && 'Name: ' + v('name'), v('phone') && 'Phone: ' + v('phone'), v('town') && 'Where: ' + v('town'), v('more') && 'Details: ' + v('more')].filter(Boolean).join('\n');
+  return ['Hi Pool Professor, I would like a free quote.', svc[0] && 'I need: ' + svc.join(', '), v('name') && 'Name: ' + v('name'), v('phone') && 'Phone: ' + v('phone'), v('town') && 'Where: ' + v('town'), v('more') && 'Details: ' + v('more'), ES && '(I filled this out in Spanish.)'].filter(Boolean).join('\n');
 }
 const say = () => { $('#bubble').textContent = text(); };
 function bad(id, m) { $('#e-' + id).textContent = m; const el = $('#' + id); if (el) el.setAttribute('aria-invalid', !!m); return !!m; }
 function check() {
   const d = new FormData(form), errs = [];
-  if (bad('svc', d.getAll('svc').length ? '' : 'Pick at least one so we know what to quote.')) errs.push($('[name=svc]'));
-  if (bad('name', d.get('name').trim() ? '' : 'Add your name.')) errs.push($('#name'));
-  if (bad('phone', d.get('phone').replace(/\D/g, '').length >= 10 ? '' : 'Add a phone number so we can call you back.')) errs.push($('#phone'));
-  if (bad('town', d.get('town').trim() ? '' : 'Add your town or ZIP.')) errs.push($('#town'));
+  if (bad('svc', d.getAll('svc').length ? '' : t('Pick at least one so we know what to quote.', 'Elige al menos uno para saber qué cotizar.'))) errs.push($('[name=svc]'));
+  if (bad('name', d.get('name').trim() ? '' : t('Add your name.', 'Escribe tu nombre.'))) errs.push($('#name'));
+  if (bad('phone', d.get('phone').replace(/\D/g, '').length >= 10 ? '' : t('Add a phone number so we can call you back.', 'Escribe un teléfono para llamarte.'))) errs.push($('#phone'));
+  if (bad('town', d.get('town').trim() ? '' : t('Add your town or ZIP.', 'Escribe tu ciudad o código postal.'))) errs.push($('#town'));
   if (errs[0]) { errs[0].focus({ preventScroll: true }); errs[0].closest('fieldset,div').scrollIntoView({ block: 'center' }); }
   return !errs.length;
 }
@@ -673,8 +782,8 @@ form.addEventListener('input', e => { const n = e.target.name; if (['svc', 'name
 form.addEventListener('submit', e => {
   e.preventDefault(); const viaSms = e.submitter && e.submitter.value === 'sms'; $('#ok').textContent = '';
   if (!check()) return;
-  if (viaSms) { location.href = sms(text()); $('#ok').textContent = touch ? 'Your messages app is open. Press send there.' : 'If nothing opened, call (850) 320-7777 or send it by email.'; }
-  else { location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Free quote request') + '&body=' + encodeURIComponent(text()); $('#ok').textContent = 'Your email app is open with the message. Press send there.'; }
+  if (viaSms) { location.href = sms(text()); $('#ok').textContent = touch ? t('Your messages app is open. Press send there.', 'Se abrió tu app de mensajes. Presiona enviar ahí.') : t('If nothing opened, call (850) 320-7777 or send it by email.', 'Si no se abrió nada, llama al (850) 320-7777 o envíalo por correo.'); }
+  else { location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Free quote request') + '&body=' + encodeURIComponent(text()); $('#ok').textContent = t('Your email app is open with the message. Press send there.', 'Se abrió tu correo con el mensaje. Presiona enviar ahí.'); }
 });
 $('#copy').addEventListener('click', async e => {
   const b = e.currentTarget; let ok = false;
@@ -682,12 +791,12 @@ $('#copy').addEventListener('click', async e => {
     const a = document.createElement('textarea'); a.value = text(); a.readOnly = true; a.style.cssText = 'position:fixed;top:0;opacity:0';
     document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch {} a.remove();
   }
-  b.textContent = ok ? 'Copied' : 'Couldn’t copy. Please call instead.';
-  setTimeout(() => b.textContent = 'Copy the message', 2600);
+  b.textContent = ok ? t('Copied', 'Copiado') : t('Couldn’t copy. Please call instead.', 'No se pudo copiar. Mejor llámanos.');
+  setTimeout(() => b.textContent = t('Copy the message', 'Copiar el mensaje'), 2600);
 });
 const tick = v => { const c = $$('[name=svc]').find(i => i.value === v); c.checked = true; bad('svc', ''); };
 $$('[data-svc]').forEach(a => a.addEventListener('click', () => { tick(a.dataset.svc); say(); }));
-$('#useIdea').addEventListener('click', () => { tick('New pool'); const m = $('#more'), line = 'Pool idea: ' + [idea.shape, idea.type, ...idea.add].join(', ').toLowerCase(); m.value = m.value.replace(/^Pool idea:.*\n?/, ''); m.value = line + (m.value ? '\n' + m.value : ''); say(); });
+$('#useIdea').addEventListener('click', () => { tick('New pool'); const m = $('#more'), line = ideaLine(); m.value = m.value.replace(/^Pool idea:.*\n?/, ''); m.value = line + (m.value ? '\n' + m.value : ''); say(); });
 say();
 
 /* ---- Menu ---- */
@@ -699,8 +808,8 @@ document.addEventListener('click', e => { if (!e.target.closest('.hdr')) toggle(
 
 /* ---- Floating call pill: the line follows the section on screen. On a computer it opens the quote form. ---- */
 const fab = $('#fab'), fabt = $('#fabt'), vis = new Map(), small = matchMedia('(max-width:1100px)'), wide = matchMedia('(min-width:1400px)');
-const SAY = { top: 'Free 3D design. Ask us', design: 'Like this idea? Call us', care: 'Green pool? We fix it', reviews: 'Ready when you are', about: 'Ask the Professor' };
-if (!touch) { fab.href = '#quote'; fab.setAttribute('aria-label', 'Get a free quote'); $('#fabs').textContent = 'Get a free quote'; }
+const SAY = ES ? { top: 'Diseño 3D gratis. Pregúntanos', design: '¿Te gusta la idea? Llámanos', care: '¿Piscina verde? La arreglamos', reviews: 'Listos cuando quieras', about: 'Pregúntale al Profesor' } : { top: 'Free 3D design. Ask us', design: 'Like this idea? Call us', care: 'Green pool? We fix it', reviews: 'Ready when you are', about: 'Ask the Professor' };
+if (!touch) { fab.href = '#quote'; fab.setAttribute('aria-label', t('Get a free quote', 'Pide una cotización gratis')); $('#fabs').textContent = t('Get a free quote', 'Pide una cotización gratis'); }
 let here = 'top', armed = false, idle = 0, shut = 0, typed = 0, over = false;
 const hero = () => vis.get($('.cta'));
 const fabSet = () => { const on = armed && !vis.get(form) && !(small.matches && hero()); fab.classList.toggle('on', on); if (!on) close(); };
